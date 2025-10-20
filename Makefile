@@ -4,10 +4,11 @@ APP_CONTAINER=app
 
 init:
 	@cp .env.example .env && \
-	cp .env.example .env.testing \
-	docker-compose up -d \
-	docker exec -it $(APP_CONTAINER) php artisan migrate \
-	docker exec -it $(APP_CONTAINER) php artisan db:seed
+	docker-compose up -d && \
+	docker exec -it $(APP_CONTAINER) composer install && \
+	docker exec -it $(APP_CONTAINER) php artisan key:generate && \
+	cp .env .env.testing && \
+	docker exec -it $(APP_CONTAINER) php artisan migrate
 
 up:
 	@docker-compose up -d
